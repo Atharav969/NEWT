@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --white-pure:    #FFFFFF;
+    --white-warm:    #F9F7F5;
+    --white-cool:    #F4F4F6;
+
+    --grey-100:      #EBEBEB;
+    --grey-200:      #D8D8D8;
+    --grey-300:      #BABABA;
+    --grey-400:      #959595;
+    --grey-500:      #707070;
+    --grey-600:      #4A4A4A;
+    --grey-700:      #2E2E2E;
+    --grey-800:      #1A1A1A;
+    --grey-900:      #0D0D0D;
+
+    --black-soft:    #111111;
+    --black-true:    #000000;
+  }
+
+  body {
+    background-color: var(--white-pure);
+    color: var(--grey-900);
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .text-display {
+    font-size: clamp(44px, 12vw, 72px);
+  }
+  .text-display-lg {
+    font-size: clamp(32px, 9vw, 52px);
+  }
+  .section-padding {
+    padding: 72px 24px;
+  }
+  
+  @media (min-width: 768px) {
+    .text-display {
+      font-size: clamp(72px, 11vw, 160px);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+    }
+    .text-display-lg {
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 1.0;
+    }
+    .section-padding {
+      padding: 120px 60px;
+    }
+  }
+
+  /* Image Treatments defined in the spec */
+  .img-multiply {
+    mix-blend-mode: multiply;
+  }
+  .img-screen {
+    mix-blend-mode: screen;
+  }
+}
+
+/* Custom Cursor */
+#custom-cursor {
+  pointer-events: none;
+  z-index: 99999;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+  backdrop-filter: invert(1);
+  -webkit-backdrop-filter: invert(1);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+  will-change: transform;
+}
+#custom-cursor.expanded {
+  width: 52px;
+  height: 52px;
+}
+@media (hover: none) {
+  #custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Smooth Scroll Lenis Canvas Reset */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
